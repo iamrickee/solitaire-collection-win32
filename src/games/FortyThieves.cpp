@@ -96,12 +96,16 @@ bool FortyThieves::Click(int pile, int index) {
     return true;
 }
 
-// Safe when no column could still want it: the only cards that build on it
-// are the two of its suit one rank lower, and both are on foundations once
-// the other foundation of its suit has reached that rank (the receiving one
-// is there already).
+// Automatic only when it leaves the player no decision. That's once the other
+// foundation of its suit has reached one rank below (the receiving one is
+// there already):
+//  - no column could still want it: the only cards that build on it are the
+//    two of its suit one rank lower, and both are now on foundations;
+//  - its twin isn't competing for the slot: either both foundations can take
+//    this rank, or the twin is already up.
+// Aces always go: there's an empty foundation for each of the eight.
 bool FortyThieves::SafeToFoundation(const Card& c, int foundation) const {
-    if (c.rank <= 2) return true;
+    if (c.rank == kAce) return true;
     for (int i = 0; i < 8; ++i) {
         const Pile& f = piles_[kFoundation0 + i];
         if (kFoundation0 + i == foundation || f.Empty() || f.Top().suit != c.suit) continue;

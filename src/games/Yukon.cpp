@@ -101,10 +101,19 @@ bool Yukon::IsWon() const {
     return true;
 }
 
+// Finish by itself only once the game is decided: every card face up and
+// every column running downward. Then each card above another is lower, the
+// lowest card left is always on top of a column and fits its foundation, and
+// no order of foundation plays can go wrong. (All face up isn't enough here:
+// an out-of-order column may still need a card as a place to move onto.)
 bool Yukon::CanAutoComplete() const {
-    for (int i = 0; i < 7; ++i)
-        for (const Card& c : piles_[kColumn0 + i].cards)
-            if (!c.faceUp) return false;
+    for (int i = 0; i < 7; ++i) {
+        const auto& cards = piles_[kColumn0 + i].cards;
+        for (size_t k = 0; k < cards.size(); ++k) {
+            if (!cards[k].faceUp) return false;
+            if (k > 0 && cards[k].rank >= cards[k - 1].rank) return false;
+        }
+    }
     return !IsWon();
 }
 
