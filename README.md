@@ -1,8 +1,23 @@
 # Solitaire Collection
 
+[![Build](https://github.com/iamrickee/solitaire-collection-win32/actions/workflows/build.yml/badge.svg)](https://github.com/iamrickee/solitaire-collection-win32/actions/workflows/build.yml)
+
 A collection of solitaire card games for Windows, written in C++17 against the
 Win32 API and GDI directly — no frameworks, no game engine, no third-party
 libraries.
+
+**[Download Solitaire.exe](https://github.com/iamrickee/solitaire-collection-win32/releases/latest)**
+from the latest release. It's a single file: no installer, nothing else to
+download.
+
+![Dragging cards to a foundation in Klondike](docs/screenshots/drag-and-drop.gif)
+
+| | | |
+|:-:|:-:|:-:|
+| ![Klondike](docs/screenshots/klondike.png) | ![Spider](docs/screenshots/spider.png) | ![FreeCell](docs/screenshots/freecell.png) |
+| Klondike | Spider | FreeCell |
+| ![Pyramid](docs/screenshots/pyramid.png) | ![TriPeaks](docs/screenshots/tripeaks.png) | ![Gaps](docs/screenshots/gaps.png) |
+| Pyramid | TriPeaks | Gaps |
 
 ## Games
 
@@ -44,11 +59,19 @@ rules and scoring are in the app under Help → How to Play (F1).
 
 ## Requirements
 
-**To run:** Windows 7 or later (Vista likely works but is untested). No
-installs needed. The C++ runtime is built into the executable.
+**To run:** no installs needed. The C++ runtime is built into the executable.
 
-The source sticks to Windows XP-era APIs, so an XP build is possible with an
-XP-capable toolset (e.g. VS2017 `v141_xp`), but that isn't tested.
+| Windows       | Status                    | Notes |
+|---------------|---------------------------|-------|
+| 11            | Tested                    | Developed and tested on it |
+| 10            | Supported, not tested     | Same APIs as 11; scales per monitor from version 1607 |
+| 8 / 8.1       | Supported, not tested     | One scale for all monitors |
+| 7 SP1         | Supported, not tested     | Oldest version the Visual Studio 2022 runtime supports; one scale for all monitors |
+| Vista, XP     | Not supported             | The Visual Studio 2022 runtime needs Windows 7 SP1. The source only uses XP-era APIs (newer DPI functions are looked up at runtime), so an XP-capable toolset such as VS2017 `v141_xp` might build one, but that's untested |
+
+Every push is built on a clean Windows machine by
+[GitHub Actions](.github/workflows/build.yml); the build badge above shows the
+latest result, and each run keeps the exe as a downloadable artifact.
 
 **To build:**
 
